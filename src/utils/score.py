@@ -119,7 +119,6 @@ class score:
             with os.fdopen(fd, "w", encoding="utf-8") as f:
                 json.dump(self.load_scores, f, indent=2)
             os.replace(tmp_path, self.path_file)
-            self._next_game()
         except (OSError, TypeError, ValueError) as e:
             log.error("Échec de l'écriture des scores dans %s : %s", self.path_file, e)
             if "tmp_path" in locals() and os.path.exists(tmp_path):

@@ -63,7 +63,7 @@ class HudWindow(Window):
         dead_comb_path: str = DEAD_COMB_PATH,
         clock_path: str = CLOCK_PATH,
         max_lives: int = 5,
-        time_format: str = "SS",
+        time_format: str = "MM/SS",
     ) -> None:
         self.scene = scene
         self.scale = scale
@@ -111,7 +111,7 @@ class HudWindow(Window):
         # 1. Chiffres pour le score
         self.score_digits = slice_spritesheet(self.digit_path, 10, self.score_scale)
 
-        # 2. Chiffres et séparateur ':' pour le temps
+        # 2. Chiffres et séparateur ':' pour le temps           #pas needed enlever ??
         self.time_digits = slice_spritesheet(self.time_digit_path, 10, self.time_scale)
         time_digit_h = self.time_digits[0].get_height()
         self.time_colon = self._create_colon_surface(time_digit_h, self.time_scale)

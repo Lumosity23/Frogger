@@ -22,7 +22,7 @@ class HayBale(EntityGroup):
         self.img = self.imgs[0]
         self.lift_val = -10.0 * scale
 
-    @property
+    @property   #definition descripteurs 
     @override
     def lift(self) -> float:
         return self.lift_val

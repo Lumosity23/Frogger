@@ -17,16 +17,27 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser("frogger")
     _ = parser.add_argument(
         "--scale",
-        dest="scale",
-        nargs="?",
-        const=1,
-        default=1.0,
-        help="Scale the size of the Game window with a float",
-        type=float,
+        dest = "scale",
+        nargs = "?",
+        const = 1,
+        default = 1.0,
+        help = "Scale the size of the Game window with a float",
+        type = float
     )
+
+    _ = parser.add_argument(
+        "--seed",
+        dest = "seed",
+        help = "to start a game with the chosen seed",
+        type = int
+    )
+
     args = parser.parse_args()
 
     frog = App(
-        600, 1000, "CHICKKER", scale=args.scale
+        600, 1000, "CHICKKER", scale=args.scale, seed = args.seed
     )  # Resolution de telephone comme pour un crossy road
+
     frog.run()
+
+

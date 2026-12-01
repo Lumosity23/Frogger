@@ -8,8 +8,6 @@ import pygame as pg
 # import src.map.generate_world as gw
 from src.entities.chicken import Chicken
 from src.entities.chicken_coop import Chicken_coop
-from src.entities.haybale import HayBale
-from src.entities.pig import Pig
 from src.map.chunk import Chunk
 from src.map.grid import Grid
 from src.render import *
@@ -37,8 +35,7 @@ OG_MAP = False
 
 class Scene:
     def __init__(
-        self, screen_size: tuple[int, int], state_mgr: StateManager, scale: float = 1.0
-    ) -> None:
+        self, screen_size: tuple[int, int], state_mgr: StateManager, scale: float = 1.0, seed: int = None) -> None:
         # Elements of the game
         self.state_mgr: StateManager = state_mgr
         self.dead_state: str = "GAME OVER"
@@ -56,16 +53,14 @@ class Scene:
         self.chicken_actions: dict[str, Callable[[], None]] = {
             "END": self.back_chicken_coop,
             "SAFE": self.chill,
-            "MUD": self.on_mud,  # changer en "MUD" --> doooone
+            "MUD": self.on_mud,  
             "ROAD": self.on_road,
         }
 
         self.last_chunk_type: str = "SAFE"
-        self.seed: int = self.get_seed()
-        self.rng = np.random.default_rng(
-            self.seed
-        )  # Est-ce correct ? OUI OMG ça fonctionne #émue -> pas bon endroit pour rng ??
-        # Si si, c'est super ! on changera la place de plein de choses quand on aura la boucle de jeu complete
+        self.seed: int = self.get_seed() if not seed else seed
+        self.rng = np.random.default_rng(self.seed)
+        log.info(f"seed --> {self.seed}")
 
         # Rendering Object
         self.FLAT: Projection = Projection.flat(self.tile)
@@ -76,21 +71,13 @@ class Scene:
         # Prepare the world
         self.grid: Grid = Grid(self.grid_size, self.tile, scale)
         self.grid.generate_world(self.rng)
-        # col, row = self.proj.unproject(screen_size[0] / 2, screen_size[1] / 2)
         self.chicken: Chicken = Chicken(round(self.grid_size[0] / 2), 1, scale)
-        # self.grid.grid[0] += self.chicken
-        # self.haybale: HayBale = HayBale(round(col - 10), round(row), scale)
-        # self.pig: Pig = Pig(round(col - 10), round(row), scale)  ATTENTION maintenant PIG == MUD
+        self.spawn_chicken()
+
 
         # Subscribtion
         self.state_mgr.subscribe(self.on_state_change)
 
-        # Test
-        # self.grid.grid[18] += self.haybale
-        self.spawn_chicken()
-        # elf.grid.grid[13] += self.pig
-
-        # OG MAP
         if OG_MAP:
             self.grid.grid[29].type = "SAFE"
             row = self.grid_size[1]
@@ -117,10 +104,13 @@ class Scene:
         self.lives = self.max_lives
         self.time = self.timer
         self.seed = self.get_seed()
+        log.info(f"seed --> {self.seed}")
         self.rng = np.random.default_rng(self.seed)
         if not OG_MAP:
             self.grid.generate_world(self.rng)
             self.spawn_chicken()
+        for e in self.grid.grid[0]:
+            e.is_occupied = False
         self.score._next_game()
         self.chicken.is_alive = True
         self.respawn_chicken(True)
@@ -156,8 +146,6 @@ class Scene:
             self.score.update("ALL_SAVE")
             self.score.update("TIME_LEFT", int(self.time))
             self.state_mgr.set(GameState.GAME_OVER)
-            for e in self.grid.grid[0]:
-                e.is_occupied = False
 
         if self.state_mgr.current == GameState.PLAY:
             self.time -= dt

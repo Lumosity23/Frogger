@@ -13,7 +13,7 @@ from src.utils import log
 
 class App:
     def __init__(
-        self, w: int, h: int, title: str, fps: float = 60.0, scale: float = 1.0
+        self, w: int, h: int, title: str, fps: float = 60.0, scale: float = 1.0, seed:int = None
     ) -> None:
 
         _ = pg.init()
@@ -31,13 +31,14 @@ class App:
         # Other utils properties
         self.running: bool = False
         self.scale: float = scale
+        self.seed: int = seed
 
         log.info("App is correctly INIT")
 
     def on_init(self) -> None:
         # creation des manager
         self.state_mgr = StateManager(GameState.MENU)
-        self.scene: Scene = Scene(self.screen_size, self.state_mgr, self.scale)
+        self.scene: Scene = Scene(self.screen_size, self.state_mgr, self.scale, self.seed)
         self.pixel: PixelUI = PixelUI(self.screen, self.state_mgr)
 
         # Creation et ajout des fentre du jeu

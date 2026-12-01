@@ -4,17 +4,17 @@ from dataclasses import dataclass
 
 @dataclass
 class Projection:
-    a: float
-    b: float
-    c: float
-    d: float
+    a: float #x #noms plus parlant ?
+    b: float #y
+    c: float #rot 
+    d: float # tile ???? est-ce que c'est ça ?
 
-    @classmethod
-    def deformation(cls, dx: float, dy: float, rot: float, tile: float) -> Projection:
+    @classmethod #différence method et property d'une classe
+    def deformation(cls, dx: float, dy: float, rot: float, tile: float) -> Projection: #différence "cls" et "self"
         t = math.radians(rot)
         return cls(
             tile * dx * math.cos(t),
-            -tile * dx * math.sin(t),
+            - tile * dx * math.sin(t),
             tile * dy * math.sin(t),
             tile * dy * math.cos(t),
         )

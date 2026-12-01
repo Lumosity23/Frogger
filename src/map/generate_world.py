@@ -39,19 +39,9 @@ def generate_entity(scale: float) -> dict[str, list[Entity]]:
 
 
 def get_chunk_type(rng: np.random.Generator, gs: tuple[int, int]) -> list[str]:
-    """Génère les types de chunks (reproductible via le rng) et renvoie une liste
-    de exactement `gs[0]` éléments, qui commence par "END" et finit par "SAFE".
-
-    Le monde est construit par "bandes" : on choisit un nouveau type différent du
-    précédent, puis on décide au hasard de la longueur de la bande.
-    """
     n_rows = gs[0]
-
-    # chance (en %) de prolonger une bande qui a déjà `longueur` chunks
-    # (indexé par la longueur actuelle ; au-delà du tableau, on prend la dernière valeur)
     extend_chance = [50, 90, 65, 50, 50, 20, 20, 10, 0]
 
-    # types possibles après un type donné (jamais deux bandes consécutives identiques)
     possibilities = {
         "ROAD": ["SAFE", "MUD"],
         "MUD": ["ROAD", "SAFE"],

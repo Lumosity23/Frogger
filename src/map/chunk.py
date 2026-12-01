@@ -78,7 +78,7 @@ class Chunk:
     def __iadd__(self, entity: Entity) -> Chunk:  # chunk += entity
         entity.row = self.row
         # entity.direction = self.direction
-        if hasattr(entity, "imgs") and hasattr(entity, "animation"):
+        if hasattr(entity, "imgs") and hasattr(entity, "animations"):
             entity.imgs = entity.animations[self.direction].copy()
         entity.last_pos = entity.col, self.row
         self.entities.append(entity)
